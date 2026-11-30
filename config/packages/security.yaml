@@ -12,6 +12,11 @@ security:
                 property: email
 
     firewalls:
+        api:
+            pattern: ^/api
+            stateless: true
+            access_token:
+                token_handler: App\Security\AccessTokenHandler
         dev:
             # Ensure dev tools and static assets are always allowed
             pattern: ^/(_profiler(/|$)|(_wdt|assets|build)/)
@@ -43,7 +48,7 @@ security:
     # Note: Only the *first* matching rule is applied
     access_control:
          - { path: ^/admin, roles: ROLE_ADMIN }
-        # - { path: ^/profile, roles: ROLE_USER }
+         - { path: ^/api, roles: ROLE_USER }
 
 when@test:
     security:
